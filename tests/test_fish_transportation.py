@@ -131,5 +131,11 @@ def test_export_results_writes_all_outputs(tmp_path: Path):
     }
     assert expected.issubset({p.name for p in tmp_path.iterdir()})
     summary = json.loads((tmp_path / "model_summary.json").read_text(encoding="utf-8"))
+    assert summary["author"] == "Ihsaan Want"
     assert "average_distance_km" in summary
     assert "vehicle_model_billed_km" in summary
+
+    from openpyxl import load_workbook
+    wb = load_workbook(tmp_path / "fish_transportation_analysis.xlsx")
+    assert wb.properties.creator == "Ihsaan Want"
+    assert "References" in wb.sheetnames

@@ -1,5 +1,7 @@
 # Freshwater Fish Transportation — Tamil Nadu Case Study
 
+**Author:** Ihsaan Want
+
 A reproducible Python implementation of a freshwater-fish transportation case study. The repository contains a distance-minimising transportation linear programme (LP) with MODI reduced costs, an integer vehicle-trip planning mixed-integer linear programme (MILP), and sensitivity analyses for travel time, temperature-related freshness exposure, and hypothetical wastage.
 
 ## Case-study context
@@ -198,9 +200,29 @@ freshwater-fish-transportation/
 - openpyxl
 - pytest
 
+## References
+
+1. Hitchcock, F. L. (1941). The Distribution of a Product from Several Sources to Numerous Localities. *Journal of Mathematics and Physics*, 20, 224–230.
+2. Ratkowsky, D. A., Olley, J., McMeekin, T. A., & Ball, A. (1982). Relationship between temperature and growth rate of bacterial cultures. *Journal of Bacteriology*, 149(1), 1–5.
+3. Huss, H. H. (1995). *Quality and quality changes in fresh fish*. FAO Fisheries Technical Paper No. 348. Rome: Food and Agriculture Organization of the United Nations. ISBN 92-5-103507-5.
+4. Huangfu, Q., & Hall, J. A. J. (2018). Parallelizing the dual revised simplex method. *Mathematical Programming Computation*, 10(1), 119–142. DOI: [10.1007/s12532-017-0130-5](https://doi.org/10.1007/s12532-017-0130-5).
+5. Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17(3), 261–272. DOI: [10.1038/s41592-019-0686-2](https://doi.org/10.1038/s41592-019-0686-2).
+6. Case-study data source: *Transportation of Fresh Water Fishes: A Case Study Using Multi-Objective Transportation Problem* (Nagapattinam and Thiruvarur districts, Tamil Nadu). Cite the original academic publication separately using its full bibliographic details.
+
+## How to cite this implementation
+
+```bibtex
+@software{want2026freshwater_fish_transportation,
+  author = {Want, Ihsaan},
+  title  = {Freshwater Fish Transportation --- Tamil Nadu Case Study},
+  year   = {2026},
+  note   = {Reproducible Python LP, MODI reduced-cost, and vehicle-trip MILP implementation}
+}
+```
+
 ## Attribution
 
-This repository is an independent Python implementation of the case-study formulation described above. Cite the original academic publication separately in any paper or report using its full bibliographic details. This repository is not the original research article.
+This repository is an independent Python implementation by **Ihsaan Want** of the case-study formulation described above. Cite the original academic publication separately in any paper or report using its full bibliographic details. This repository is not the original research article.
 
 ## License
 

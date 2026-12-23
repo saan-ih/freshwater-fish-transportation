@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Freshwater fish transportation case study: LP, vehicle MILP and sensitivities.
 
+Author: Ihsaan Want
 Run: python fish_transportation.py
 Outputs are written to ./results by default.
 """
@@ -14,6 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.optimize import Bounds, LinearConstraint, linprog, milp
+
+__author__ = "Ihsaan Want"
 
 TITLE = ("Transportation of Fresh Water Fishes: A Case Study Using "
          "Multi-Objective Transportation Problem")
@@ -87,6 +90,40 @@ ACADEMIC_ANSWERS = pd.DataFrame([
             "satisfaction, selling price, margins, competitiveness and the "
             "ability to supply markets consistently."
         ),
+    },
+])
+
+
+REFERENCES = pd.DataFrame([
+    {
+        "Topic": "Transportation problem formulation",
+        "Citation": "Hitchcock, F. L. (1941). The Distribution of a Product from Several Sources to Numerous Localities. Journal of Mathematics and Physics, 20, 224-230.",
+        "Identifier_or_Note": "Foundational LP transportation formulation.",
+    },
+    {
+        "Topic": "Bacterial growth square-root model",
+        "Citation": "Ratkowsky, D. A., Olley, J., McMeekin, T. A., & Ball, A. (1982). Relationship between temperature and growth rate of bacterial cultures. Journal of Bacteriology, 149(1), 1-5.",
+        "Identifier_or_Note": "Underlying basis for the square-root RRS relation.",
+    },
+    {
+        "Topic": "Relative rate of spoilage (RRS) & chilled shelf life",
+        "Citation": "Huss, H. H. (1995). Quality and quality changes in fresh fish. FAO Fisheries Technical Paper No. 348. Rome: FAO.",
+        "Identifier_or_Note": "ISBN 92-5-103507-5. Source for RRS(T) = (0.1T + 1)^2 and chilled fish spoilage stages.",
+    },
+    {
+        "Topic": "Dual revised simplex / HiGHS solver",
+        "Citation": "Huangfu, Q., & Hall, J. A. J. (2018). Parallelizing the dual revised simplex method. Mathematical Programming Computation, 10(1), 119-142.",
+        "Identifier_or_Note": "DOI: 10.1007/s12532-017-0130-5",
+    },
+    {
+        "Topic": "SciPy optimization interface",
+        "Citation": "Virtanen, P., Gommers, R., Oliphant, T. E., et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. Nature Methods, 17(3), 261-272.",
+        "Identifier_or_Note": "DOI: 10.1038/s41592-019-0686-2",
+    },
+    {
+        "Topic": "Tamil Nadu case-study problem data",
+        "Citation": "Transportation of Fresh Water Fishes: A Case Study Using Multi-Objective Transportation Problem (provided case document).",
+        "Identifier_or_Note": "Supply, demand, fish weight and INR 0.015/fish-km rate only; cite original publication separately.",
     },
 ])
 
@@ -413,7 +450,8 @@ def export_results(
 ) -> None:
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "model_summary.json").write_text(
-        json.dumps({**lp_metrics, **milp_metrics}, indent=2), encoding="utf-8"
+        json.dumps({"author": __author__, **lp_metrics, **milp_metrics}, indent=2),
+        encoding="utf-8",
     )
     lp_frame.to_csv(outdir / "distance_lp_allocation.csv")
     reduced_df.to_csv(outdir / "lp_reduced_costs.csv")
@@ -442,6 +480,7 @@ def export_results(
             freshness.to_excel(writer, sheet_name="Freshness Sensitivity", index=False)
             wastage.to_excel(writer, sheet_name="Wastage Sensitivity", index=False)
             ACADEMIC_ANSWERS.to_excel(writer, sheet_name="Academic Answers", index=False)
+            REFERENCES.to_excel(writer, sheet_name="References", index=False)
             pd.DataFrame({
                 "Case_overview": [CASE_OVERVIEW] + [""] * 5,
                 "Data_notes": [
@@ -460,6 +499,8 @@ def export_results(
         from openpyxl.utils import get_column_letter
 
         wb = load_workbook(path)
+        wb.properties.creator = __author__
+        wb.properties.title = TITLE
         for ws in wb.worksheets:
             ws.freeze_panes = "A2"
             ws.auto_filter.ref = ws.dimensions
@@ -506,7 +547,7 @@ def main() -> None:
         excel=not args.skip_excel,
     )
 
-    print(f"\n{TITLE}\n" + "=" * len(TITLE))
+    print(f"\n{TITLE}\nAuthor: {__author__}\n" + "=" * len(TITLE))
     print("\nDistance-minimising LP allocation (lakh fish):")
     print(lp_frame.round(3).to_string())
     print("\nLP reduced costs (km per lakh fish; >= 0 confirms optimality):")
