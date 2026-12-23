@@ -100,7 +100,7 @@ These values are **not claimed to be verified live Google Maps distances**. Repl
 Python 3.10 or later is recommended.
 
 ```bash
-git clone https://github.com/<your-username>/freshwater-fish-transportation.git
+git clone https://github.com/saan-ih/freshwater-fish-transportation.git
 cd freshwater-fish-transportation
 
 python -m venv .venv
